@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/index.php",
+      "use": "@vercel/php"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "api/index.php"
+    }
+  ],
+  "env": {
+    "APP_ENV": "production",
+    "APP_DEBUG": "false",
+    "SESSION_DRIVER": "file",
+    "CACHE_STORE": "file",
+    "DB_CONNECTION": null
+  },
+  "buildCommand": "composer install --no-dev --optimize-autoloader && npm install && npm run build",
+  "installCommand": "composer install --no-dev --optimize-autoloader && npm install",
+  "functions": {
+    "api/index.php": {
+      "maxDuration": 10
+    }
+  }
+}
